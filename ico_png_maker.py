@@ -19,8 +19,9 @@ def draw_joined_nf(draw, size, stroke_w, top, bottom, n_left, center_pillar, f_r
     draw.polygon(diagonal_points, fill=fill_color)
 
     draw.rectangle([center_pillar + vertical_w, top, f_right, top + stroke_w], fill=fill_color)
-    mid_y = top + int((bottom - top) * 0.35)
-    draw.rectangle([center_pillar + vertical_w, mid_y, f_right - 10, mid_y + stroke_w], fill=fill_color)
+    mid_y = top + int((bottom - top) * 0.42)
+    bar_w = max(int(stroke_w * 0.8), 8)
+    draw.rectangle([center_pillar + vertical_w, mid_y, f_right - 10, mid_y + bar_w], fill=fill_color)
 
 
 def get_frame_border_color(bg_color):
@@ -119,9 +120,9 @@ def generate_icon_variant(name, bg_type, bg_color, fg_color, border_color=None):
 
     draw_joined_nf(draw, size, stroke_w, top, bottom, n_left, center_pillar, f_right, fg_color)
 
-    os.makedirs("output_icons5", exist_ok=True)
-    png_path = f"output_icons5/{name}.png"
-    ico_path = f"output_icons5/{name}.ico"
+    os.makedirs("output_icons6", exist_ok=True)
+    png_path = f"output_icons6/{name}.png"
+    ico_path = f"output_icons6/{name}.ico"
 
     image.save(png_path, format="PNG")
 
