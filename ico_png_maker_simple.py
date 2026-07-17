@@ -55,9 +55,9 @@ def generate_icon_variant(name, bg_type, bg_color, fg_color, border_color=None):
     draw_joined_nf(draw, size, stroke_w, top, bottom, n_left, center_pillar, f_right, fg_color)
     
     # Save Layouts
-    os.makedirs("output_icons", exist_ok=True)
-    png_path = f"output_icons/{name}.png"
-    ico_path = f"output_icons/{name}.ico"
+    os.makedirs("output_icons7", exist_ok=True)
+    png_path = f"output_icons7/{name}.png"
+    ico_path = f"output_icons7/{name}.ico"
     
     # Save PNG
     image.save(png_path, format="PNG")
