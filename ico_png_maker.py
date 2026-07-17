@@ -93,7 +93,7 @@ if __name__ == "__main__":
         
         # 4. Circular & Bordered (Token / Avatar style)
         ["nf_circle_dark",   "circle", DARK_BG, WHITE],
-        ["nf_border_notif",  "bordered", DARK_BG, NOTIF_RED, NOTIF_RED] 
+        ["nf_border_notif",  "bordered", DARK_BG, NOTIF_RED, NOTIF_RED]
     ]
     
     print("Generating icon matrix...")
