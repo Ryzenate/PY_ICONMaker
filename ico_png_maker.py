@@ -5,20 +5,22 @@ from PIL import Image, ImageDraw
 
 def draw_joined_nf(draw, size, stroke_w, top, bottom, n_left, center_pillar, f_right, fill_color):
     """Manually draws the perfectly fused NF glyph geometry."""
+    vertical_w = stroke_w
+
     draw.rectangle([n_left, top, n_left + stroke_w, bottom], fill=fill_color)
-    draw.rectangle([center_pillar, top, center_pillar + stroke_w, bottom], fill=fill_color)
+    draw.rectangle([center_pillar, top, center_pillar + vertical_w, bottom], fill=fill_color)
 
     diagonal_points = [
         (n_left + stroke_w, top),
-        (center_pillar, bottom - stroke_w // 2),
-        (center_pillar, bottom),
-        (n_left + stroke_w, top + stroke_w // 2),
+        (center_pillar + vertical_w, bottom - int(stroke_w * 1.4)),
+        (center_pillar + vertical_w, bottom),
+        (n_left + stroke_w, top + int(stroke_w * 1.4)),
     ]
     draw.polygon(diagonal_points, fill=fill_color)
 
-    draw.rectangle([center_pillar + stroke_w, top, f_right, top + stroke_w], fill=fill_color)
+    draw.rectangle([center_pillar + vertical_w, top, f_right, top + stroke_w], fill=fill_color)
     mid_y = top + int((bottom - top) * 0.35)
-    draw.rectangle([center_pillar + stroke_w, mid_y, f_right - 15, mid_y + stroke_w], fill=fill_color)
+    draw.rectangle([center_pillar + vertical_w, mid_y, f_right - 10, mid_y + stroke_w], fill=fill_color)
 
 
 def get_frame_border_color(bg_color):
@@ -108,18 +110,18 @@ def generate_icon_variant(name, bg_type, bg_color, fg_color, border_color=None):
 
     draw_background(draw, size, bg_type, bg_color, border_color)
 
-    stroke_w = int(size * 0.12)
+    stroke_w = int(size * 0.13)
     top = int(size * 0.23)
     bottom = int(size * 0.80)
     n_left = int(size * 0.15)
-    center_pillar = int(size * 0.43)
-    f_right = int(size * 0.80)
+    center_pillar = int(size * 0.41)
+    f_right = int(size * 0.82)
 
     draw_joined_nf(draw, size, stroke_w, top, bottom, n_left, center_pillar, f_right, fg_color)
 
-    os.makedirs("output_icons4", exist_ok=True)
-    png_path = f"output_icons4/{name}.png"
-    ico_path = f"output_icons4/{name}.ico"
+    os.makedirs("output_icons5", exist_ok=True)
+    png_path = f"output_icons5/{name}.png"
+    ico_path = f"output_icons5/{name}.ico"
 
     image.save(png_path, format="PNG")
 
